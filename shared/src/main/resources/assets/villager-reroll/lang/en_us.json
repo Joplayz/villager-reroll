@@ -142,6 +142,8 @@
   "villager-reroll.search.base_reached": "Vanilla base minimum reached: %s",
   "villager-reroll.search.base_minimum": "Vanilla base minimum: %s",
   "villager-reroll.search.base_note": "Discounts and server datapacks may change this.",
+  "villager-reroll.search.not_tradeable": "Librarians don't sell this by default (not tradeable).",
+  "villager-reroll.search.not_tradeable_note": "It only appears if a datapack, server or mod adds it to trades.",
   "villager-reroll.hud.running": "Rerolling...",
   "villager-reroll.hud.paused": "Paused (see chat)",
   "villager-reroll.hud.found": "Trade found!",

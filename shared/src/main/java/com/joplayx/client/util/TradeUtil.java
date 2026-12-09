@@ -44,9 +44,11 @@ public final class TradeUtil {
     public static int vanillaBaseMinimum(SearchTarget t) {
         var mc=net.minecraft.client.Minecraft.getInstance();
         var id=net.minecraft.resources.Identifier.tryParse(t.enchantmentId);
-        if(t.kind!=SearchTarget.Kind.ENCHANTMENT || id==null || !id.getNamespace().equals("minecraft") || mc.level==null) return -1;
+        if(t.kind!=SearchTarget.Kind.ENCHANTMENT || id==null || mc.level==null) return -1;
         var holder=mc.level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).get(id);
-        if(holder.isEmpty()) return -1;
+        // The vanilla formula applies to whatever the librarian sells from #minecraft:tradeable, modded or not.
+        // Other mods' own trades price books however they like, so there is no floor to show for them.
+        if(holder.isEmpty() || !TradeCatalog.librarianSells(t.enchantmentId)) return -1;
         int multiplier=holder.get().is(net.minecraft.tags.EnchantmentTags.DOUBLE_TRADE_PRICE)?2:1;
         return Math.min(64,(2+3*t.bestLevel)*multiplier);
     }
