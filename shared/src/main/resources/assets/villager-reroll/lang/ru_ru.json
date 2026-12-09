@@ -142,6 +142,8 @@
   "villager-reroll.search.base_reached": "Мин. базовая цена достигнута: %s",
   "villager-reroll.search.base_minimum": "Минимальная базовая цена: %s",
   "villager-reroll.search.base_note": "Скидки и наборы данных могут менять цену.",
+  "villager-reroll.search.not_tradeable": "Библиотекари по умолчанию это не продают.",
+  "villager-reroll.search.not_tradeable_note": "Появится, только если набор данных, сервер или мод добавит это в сделки.",
   "villager-reroll.hud.running": "Перебираем...",
   "villager-reroll.hud.paused": "Пауза (см. чат)",
   "villager-reroll.hud.found": "Сделка найдена!",

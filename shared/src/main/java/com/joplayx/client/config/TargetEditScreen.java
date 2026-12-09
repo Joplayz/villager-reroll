@@ -53,7 +53,7 @@ public class TargetEditScreen extends Screen {
             secondPrice=field("search.second_max",16+col,134,col,oldSecondPrice);
         }
         ids=target.kind==SearchTarget.Kind.ITEM ? itemIds() : minecraft.level==null
-                ? VANILLA_ENCHANTMENTS.stream().map(s->"minecraft:"+s).sorted().toList()
+                ? java.util.stream.Stream.concat(VANILLA_ENCHANTMENTS.stream().map(s->"minecraft:"+s),ModEnchantments.installed().stream()).sorted().toList()
                 : minecraft.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements()
                     .map(ref->ref.key().identifier().toString()).sorted().toList();
         id.setResponder(s->suggest(id,s,ids));
@@ -152,6 +152,9 @@ public class TargetEditScreen extends Screen {
             String key=target.bestPrice<=target.vanillaBaseMinimum?"search.base_reached":"search.base_minimum";
             g.text(font,font.plainSubstrByWidth(Text.str(key,target.vanillaBaseMinimum),width-16),8,100,0xFF88DD88);
             g.text(font,font.plainSubstrByWidth(Text.str("search.base_note"),width-16),8,114,0xFFAAAAAA);
+        } else if(target.kind==SearchTarget.Kind.ENCHANTMENT && !TradeCatalog.librarianSells(SearchNames.resolve(id.getValue(),ids,true))) {
+            g.text(font,font.plainSubstrByWidth(Text.str("search.not_tradeable"),width-16),8,100,0xFFFFAA55);
+            g.text(font,font.plainSubstrByWidth(Text.str("search.not_tradeable_note"),width-16),8,114,0xFFAAAAAA);
         }
         g.text(font,font.plainSubstrByWidth(error.isEmpty()?result:error,width-16),8,height-78,error.isEmpty()?0xFFFFCC66:0xFFFF5555);
         g.text(font,font.plainSubstrByWidth(Text.str("search.help"),width-16),8,height-14,0xFFAAAAAA);

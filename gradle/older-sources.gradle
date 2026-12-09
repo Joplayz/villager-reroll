@@ -86,6 +86,7 @@ ext.translateOlderSource = { String source, String game ->
             .replace('BuiltInRegistries.ENCHANTMENT.get(', 'BuiltInRegistries.ENCHANTMENT.getHolder(')
             .replace('BuiltInRegistries.ENCHANTMENT.listElements()', 'BuiltInRegistries.ENCHANTMENT.holders()')
             .replace('e.is(EnchantmentTags.TRADEABLE)', 'e.value().isTradeable()')
+            .replace('holder.get().is(EnchantmentTags.TRADEABLE)', 'holder.get().value().isTradeable()')
             .replace('holder.get().is(net.minecraft.tags.EnchantmentTags.DOUBLE_TRADE_PRICE)', 'holder.get().value().isTreasureOnly()')
             .replace('entry.get().value().description()', 'net.minecraft.network.chat.Component.translatable(entry.get().value().getDescriptionId())')
         text=text.replace('.getFirst()', '.get(0)').replace('seen.getLast()', 'seen.get(seen.size()-1)')
